@@ -1,5 +1,7 @@
 # Client Admin — C# Avalonia (cross-platform)
 
+> Ce dépot est un extrait de la codebase original qui contient tout le code du projet. Vous pouvez accèder à l'entierté du projet ici [PPE_DevMates](https://github.com/sudoPierre/PPE_DevMates)
+
 Application de bureau dédiée à la gestion administrative de DevMates. Elle tourne sur **Windows et macOS** grâce à [Avalonia UI](https://avaloniaui.net/). Elle communique exclusivement avec l'API REST — aucune connexion directe à MySQL n'est effectuée.
 
 ## Prérequis
