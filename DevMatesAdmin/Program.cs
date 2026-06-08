@@ -1,20 +1,28 @@
-using Avalonia;
+// =============================================
+// FICHIER : Program.cs
+// RÔLE    : Point d'entrée de l'application.
+//           Lance la fenêtre de connexion admin.
+// =============================================
 
-namespace DevMatesAdmin;
+using System;
+using System.Windows.Forms;
+using DevMatesAdmin.Views;
 
-/// <summary>
-/// Point d'entrée de l'application d'administration DevMates (Avalonia — cross-platform)
-/// </summary>
-internal class Program
+namespace DevMatesAdmin
 {
-    // STA requis sous Windows pour COM ; ignoré silencieusement sur macOS/Linux
-    [STAThread]
-    public static void Main(string[] args) =>
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
-
-    public static AppBuilder BuildAvaloniaApp() =>
-        AppBuilder.Configure<App>()
-            .UsePlatformDetect()   // Win32 sous Windows, AvaloniaNative sous macOS
-            .WithInterFont()
-            .LogToTrace();
+    static class Program
+    {
+        /// <summary>
+        /// Point d'entrée principal. Lance l'application sur LoginForm.
+        /// [STAThread] est requis par Windows Forms (thread à appartement unique).
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            // Démarre sur la fenêtre de connexion administrateur
+            Application.Run(new LoginForm());
+        }
+    }
 }

@@ -1,69 +1,30 @@
-using Newtonsoft.Json;
+// =============================================
+// FICHIER : Models/User.cs
+// RÔLE    : Représente un utilisateur de la table
+//           "users" de la base devmates.
+//           Chaque propriété = une colonne SQL.
+// =============================================
 
-namespace DevMatesAdmin.Models;
+using System;
 
-/// <summary>
-/// Représentation d'un utilisateur reçu depuis l'API REST DevMates
-/// </summary>
-public class User
+namespace DevMatesAdmin.Models
 {
-    [JsonProperty("id")]
-    public int Id { get; set; }
-
-    [JsonProperty("email")]
-    public string Email { get; set; } = string.Empty;
-
-    [JsonProperty("role")]
-    public string Role { get; set; } = string.Empty;
-
-    [JsonProperty("is_active")]
-    public bool IsActive { get; set; }
-
-    [JsonProperty("is_banned")]
-    public bool IsBanned { get; set; }
-
-    [JsonProperty("display_name")]
-    public string? DisplayName { get; set; }
-
-    [JsonProperty("created_at")]
-    public string CreatedAt { get; set; } = string.Empty;
-
-    /// <summary>Libellé du rôle traduit en français pour l'affichage dans le DataGrid</summary>
-    public string RoleLibelle => Role switch
+    /// <summary>
+    /// Modèle de données pour un utilisateur DevMates.
+    /// Utilisé pour transporter les données entre la base,
+    /// les controllers et les formulaires (vues).
+    /// </summary>
+    public class User
     {
-        "admin"          => "Administrateur",
-        "developpeur"    => "Développeur",
-        "porteur_projet" => "Porteur de projet",
-        _                => Role,
-    };
-
-    /// <summary>Nom affiché avec fallback pour le DataGrid</summary>
-    public string NomAffiche => DisplayName ?? "(non renseigné)";
-
-    /// <summary>Libellé du statut actif pour le DataGrid</summary>
-    public string EstActifLibelle => IsActive ? "✓ Oui" : "✗ Non";
-
-    /// <summary>Libellé du statut banni pour le DataGrid</summary>
-    public string EstBanniLibelle => IsBanned ? "✓ Oui" : "✗ Non";
-}
-
-/// <summary>
-/// Réponse de l'API lors de la connexion (/api/auth/login)
-/// </summary>
-public class LoginResponse
-{
-    [JsonProperty("token")]
-    public string Token { get; set; } = string.Empty;
-
-    [JsonProperty("user")]
-    public User User { get; set; } = new();
-}
-
-/// <summary>
-/// Enveloppe générique pour les messages d'erreur de l'API
-/// </summary>
-public class ApiErreur
-{
-    [JsonProperty("erreur")]
-    public string Erreur { get; set; } = string.Empty;
+        public int      Id              { get; set; }
+        public string   Nom             { get; set; }
+        public string   Prenom          { get; set; }
+        public string   Email           { get; set; }
+        public string   MotDePasse      { get; set; }  // Hash bcrypt stocké en base
+        public string   Role            { get; set; }  // "admin" ou "user"
+        public string   Competences     { get; set; }
+        public string   Bio             { get; set; }
+        public DateTime DateInscription { get; set; }
+        public bool     Banni           { get; set; }  // false = actif, true = banni
+    }
 }
